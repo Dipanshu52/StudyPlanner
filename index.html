@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Study Planner</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Exo+2:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&family=Orbitron:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- SVG Wave Background (fixed) -->
+  <div class="wave-bg" aria-hidden="true">
+    <svg viewBox="0 0 430 900" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <radialGradient id="glow1" cx="20%" cy="30%" r="50%"><stop offset="0%" stop-color="#00c853" stop-opacity="0.07"/><stop offset="100%" stop-color="#00c853" stop-opacity="0"/></radialGradient>
+        <radialGradient id="glow2" cx="80%" cy="70%" r="50%"><stop offset="0%" stop-color="#00c853" stop-opacity="0.05"/><stop offset="100%" stop-color="#00c853" stop-opacity="0"/></radialGradient>
+      </defs>
+      <rect width="100%" height="100%" fill="url(#glow1)"/>
+      <rect width="100%" height="100%" fill="url(#glow2)"/>
+      <path d="M-60 180 Q 80 120, 200 200 Q 330 280, 490 180" fill="none" stroke="#00c853" stroke-width="1.2" opacity="0.12"/>
+      <path d="M-60 220 Q 80 160, 200 240 Q 330 320, 490 220" fill="none" stroke="#00c853" stroke-width="0.8" opacity="0.08"/>
+      <path d="M-60 260 Q 80 200, 200 280 Q 330 360, 490 260" fill="none" stroke="#00c853" stroke-width="0.6" opacity="0.06"/>
+      <path d="M350 -20 Q 430 100, 380 250 Q 330 400, 490 450" fill="none" stroke="#00c853" stroke-width="1.2" opacity="0.12"/>
+      <path d="M370 -20 Q 450 100, 400 250 Q 350 400, 510 450" fill="none" stroke="#00c853" stroke-width="0.8" opacity="0.08"/>
+      <path d="M-40 680 Q 60 620, 160 700 Q 280 780, 430 680" fill="none" stroke="#00c853" stroke-width="1" opacity="0.1"/>
+      <path d="M-40 720 Q 60 660, 160 740 Q 280 820, 430 720" fill="none" stroke="#00c853" stroke-width="0.7" opacity="0.07"/>
+      <path d="M-40 760 Q 60 700, 160 780 Q 280 860, 430 760" fill="none" stroke="#00c853" stroke-width="0.5" opacity="0.05"/>
+    </svg>
+  </div>
+
+  <!-- ============================================================ AUTH PAGE ============================================================ -->
+  <div id="page-auth" class="page">
+    <div class="auth-container">
+      <div class="auth-logo">
+        <div class="logo-icon">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M21 5c-1.11-.35-2.33-.5-3.5-.5-1.95 0-4.05.4-5.5 1.5-1.45-1.1-3.55-1.5-5.5-1.5S2.45 4.9 1 6v14.65c0 .25.25.5.5.5.1 0 .15-.05.25-.05C3.1 20.45 5.05 20 6.5 20c1.95 0 4.05.4 5.5 1.5 1.35-.85 3.8-1.5 5.5-1.5 1.65 0 3.35.3 4.75 1.05.1.05.15.05.25.05.25 0 .5-.25.5-.5V6c-.6-.45-1.25-.75-2-1zm0 13.5c-1.1-.35-2.3-.5-3.5-.5-1.7 0-4.15.65-5.5 1.5V8c1.35-.85 3.8-1.5 5.5-1.5 1.2 0 2.4.15 3.5.5v11.5z"/></svg>
+        </div>
+        <h1 class="logo-title">STUDY <span class="accent">PLANNER</span></h1>
+        <p class="logo-sub">START YOUR JOURNEY</p>
+      </div>
+
+      <div class="auth-card">
+        <!-- Tabs -->
+        <div class="auth-tabs">
+          <button class="tab-btn active" data-tab="login" onclick="switchTab('login')">LOGIN</button>
+          <button class="tab-btn" data-tab="signup" onclick="switchTab('signup')">SIGN UP</button>
+        </div>
+
+        <!-- Login Form -->
+        <div id="login-form" class="auth-form active">
+          <div class="form-group">
+            <label>EMAIL</label>
+            <div class="input-wrapper">
+              <svg class="input-svg" viewBox="0 0 24 24" fill="currentColor"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+              <input type="email" id="login-email" placeholder="Enter your email" autocomplete="email">
+            </div>
+          </div>
+          <div class="form-group">
+            <label>PASSWORD</label>
+            <div class="input-wrapper">
+              <svg class="input-svg" viewBox="0 0 24 24" fill="currentColor"><path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zM12 17c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2z"/></svg>
+              <input type="password" id="login-password" placeholder="Enter your password" autocomplete="current-password">
+              <button class="eye-btn" onclick="togglePass('login-password',this)" type="button">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z"/></svg>
+              </button>
+            </div>
+          </div>
+          <div class="forgot-row"><a href="#" onclick="switchTab('forgot');return false;">Forgot Password?</a></div>
+          <button class="btn-primary" onclick="handleLogin()">CONTINUE</button>
+          <div class="switch-auth" onclick="switchTab('signup')">
+            <span class="div-line"></span><span>SWITCH TO SIGN UP</span><span class="div-line"></span>
+          </div>
+        </div>
+
+        <!-- Signup Form -->
+        <div id="signup-form" class="auth-form">
+          <div class="form-group">
+            <label>EMAIL</label>
+            <div class="input-wrapper">
+              <svg class="input-svg" viewBox="0 0 24 24" fill="currentColor"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+              <input type="email" id="signup-email" placeholder="Enter your email" autocomplete="email">
+            </div>
+          </div>
+          <div class="form-group">
+            <label>PASSWORD</label>
+            <div class="input-wrapper">
+              <svg class="input-svg" viewBox="0 0 24 24" fill="currentColor"><path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zM12 17c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2z"/></svg>
+              <input type="password" id="signup-password" placeholder="Create a password" autocomplete="new-password">
+              <button class="eye-btn" onclick="togglePass('signup-password',this)" type="button">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z"/></svg>
+              </button>
+            </div>
+          </div>
+          <div class="form-group">
+            <label>CONFIRM PASSWORD</label>
+            <div class="input-wrapper">
+              <svg class="input-svg" viewBox="0 0 24 24" fill="currentColor"><path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zM12 17c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2z"/></svg>
+              <input type="password" id="signup-confirm" placeholder="Confirm your password" autocomplete="new-password">
+            </div>
+          </div>
+          <button class="btn-primary" onclick="handleSignup()">CREATE ACCOUNT</button>
+          <div class="switch-auth" onclick="switchTab('login')">
+            <span class="div-line"></span><span>SWITCH TO LOGIN</span><span class="div-line"></span>
+          </div>
+        </div>
+
+        <!-- Forgot Password Form -->
+        <div id="forgot-form" class="auth-form">
+          <p class="forgot-desc">Enter your email to receive a password reset link.</p>
+          <div class="form-group">
+            <label>EMAIL</label>
+            <div class="input-wrapper">
+              <svg class="input-svg" viewBox="0 0 24 24" fill="currentColor"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+              <input type="email" id="forgot-email" placeholder="Enter your email">
+            </div>
+          </div>
+          <button class="btn-primary" onclick="handleForgotPassword()">SEND RESET LINK</button>
+          <div class="switch-auth" onclick="switchTab('login')">
+            <span class="div-line"></span><span>BACK TO LOGIN</span><span class="div-line"></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================================ APP ============================================================ -->
+  <div id="app" class="hidden">
+
+    <!-- Header -->
+    <header class="app-header">
+      <button class="header-profile-btn" onclick="showPage('profile')" title="My Profile">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8v2.4h19.2v-2.4c0-3.2-6.4-4.8-9.6-4.8z"/></svg>
+      </button>
+      <div class="header-title">STUDY <span class="accent">PLANNER</span></div>
+      <button class="header-logout-btn" onclick="handleLogout()">
+        <svg viewBox="0 0 24 24" fill="currentColor" width="15" height="15"><path d="M17 7l-1.41 1.41L18.17 11H8v2h10.17l-2.58 2.58L17 17l5-5zM4 5h8V3H4c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h8v-2H4V5z"/></svg>
+        Logout
+      </button>
+    </header>
+
+    <!-- ======== TIMER PAGE ======== -->
+    <div id="page-timer" class="app-page">
+      <div class="page-content">
+        <div class="welcome-section">
+          <div class="welcome-bar"></div>
+          <div>
+            <h2 class="page-title">WELCOME,</h2>
+            <p class="page-subtitle accent">SCHEDULE YOUR PLAN</p>
+          </div>
+        </div>
+
+        <div class="timer-outer">
+          <div class="timer-wrapper">
+            <svg id="timer-svg" viewBox="0 0 300 300" xmlns="http://www.w3.org/2000/svg" style="touch-action:none;">
+              <defs>
+                <linearGradient id="arcGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#00c853"/>
+                  <stop offset="100%" stop-color="#69f0ae"/>
+                </linearGradient>
+                <filter id="glow">
+                  <feGaussianBlur stdDeviation="3" result="blur"/>
+                  <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+                </filter>
+              </defs>
+              <!-- Track -->
+              <circle cx="150" cy="150" r="120" fill="none" stroke="#1a2e1a" stroke-width="10"/>
+              <!-- Progress arc -->
+              <circle id="timer-arc" cx="150" cy="150" r="120" fill="none"
+                stroke="url(#arcGrad)" stroke-width="10" stroke-linecap="round"
+                stroke-dasharray="753.98" stroke-dashoffset="0"
+                transform="rotate(-90 150 150)" filter="url(#glow)"/>
+              <!-- Knob -->
+              <circle id="timer-knob" cx="150" cy="30" r="9" fill="#69f0ae" filter="url(#glow)" style="cursor:grab"/>
+            </svg>
+            <div class="timer-inner">
+              <p class="timer-label-top">TIME</p>
+              <div class="timer-display" id="timer-display">30:00</div>
+              <p class="timer-label-bot">MINUTES</p>
+              <button class="timer-play-btn" id="timer-play-btn" onclick="toggleTimer()">
+                <svg id="play-icon" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+              </button>
+            </div>
+          </div>
+
+          <div class="timer-controls">
+            <button class="ctrl-btn" onclick="adjustTimer(-5)">−5 min</button>
+            <button class="ctrl-btn" onclick="adjustTimer(-1)">−1 min</button>
+            <button class="ctrl-btn ctrl-reset" onclick="resetTimer()">Reset</button>
+            <button class="ctrl-btn" onclick="adjustTimer(1)">+1 min</button>
+            <button class="ctrl-btn" onclick="adjustTimer(5)">+5 min</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ======== SCHEDULE PAGE ======== -->
+    <div id="page-schedule" class="app-page">
+      <div class="page-content">
+        <div class="welcome-section">
+          <div class="welcome-bar"></div>
+          <h2 class="page-title">CREATE YOUR TASK</h2>
+        </div>
+
+        <!-- Task Form -->
+        <div class="form-card">
+          <div class="form-group">
+            <label>TASK NAME</label>
+            <div class="input-wrapper">
+              <svg class="input-svg" viewBox="0 0 24 24" fill="currentColor"><path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04c.39-.39.39-1.02 0-1.41l-2.34-2.34c-.39-.39-1.02-.39-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"/></svg>
+              <input type="text" id="task-name" placeholder="Enter task name" maxlength="80">
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>SELECT TIME</label>
+            <div class="time-row">
+              <!-- Start Time -->
+              <div class="time-picker-group">
+                <div class="time-sub-label">START TIME</div>
+                <div class="time-picker">
+                  <div class="time-unit">
+                    <button onclick="adjTime('sh',1)">▲</button>
+                    <span id="sh">08</span>
+                    <button onclick="adjTime('sh',-1)">▼</button>
+                    <small>HR</small>
+                  </div>
+                  <span class="tcol">:</span>
+                  <div class="time-unit">
+                    <button onclick="adjTime('sm',1)">▲</button>
+                    <span id="sm">00</span>
+                    <button onclick="adjTime('sm',-1)">▼</button>
+                    <small>MIN</small>
+                  </div>
+                  <span class="tcol">:</span>
+                  <div class="time-unit">
+                    <button onclick="adjTime('ss',1)">▲</button>
+                    <span id="ss">00</span>
+                    <button onclick="adjTime('ss',-1)">▼</button>
+                    <small>SEC</small>
+                  </div>
+                  <button class="ampm-btn" id="s-ampm" onclick="toggleAmPm('s-ampm')">AM</button>
+                </div>
+              </div>
+
+              <div class="time-arrow">→</div>
+
+              <!-- End Time -->
+              <div class="time-picker-group">
+                <div class="time-sub-label">END TIME</div>
+                <div class="time-picker">
+                  <div class="time-unit">
+                    <button onclick="adjTime('eh',1)">▲</button>
+                    <span id="eh">09</span>
+                    <button onclick="adjTime('eh',-1)">▼</button>
+                    <small>HR</small>
+                  </div>
+                  <span class="tcol">:</span>
+                  <div class="time-unit">
+                    <button onclick="adjTime('em',1)">▲</button>
+                    <span id="em">00</span>
+                    <button onclick="adjTime('em',-1)">▼</button>
+                    <small>MIN</small>
+                  </div>
+                  <span class="tcol">:</span>
+                  <div class="time-unit">
+                    <button onclick="adjTime('es',1)">▲</button>
+                    <span id="es">00</span>
+                    <button onclick="adjTime('es',-1)">▼</button>
+                    <small>SEC</small>
+                  </div>
+                  <button class="ampm-btn" id="e-ampm" onclick="toggleAmPm('e-ampm')">AM</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>
+              <svg viewBox="0 0 24 24" fill="currentColor" width="13" height="13" style="vertical-align:middle;margin-right:4px"><path d="M19 3h-1V1h-2v2H8V1H6v2H5c-1.11 0-2 .9-2 2v14c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H5V8h14v11z"/></svg>
+              DATE
+            </label>
+            <div class="date-row">
+              <div class="input-wrapper date-disp">
+                <span id="sched-date-display">13 - 05 - 2026</span>
+              </div>
+              <button class="today-btn" onclick="setToday()">
+                <svg viewBox="0 0 24 24" fill="currentColor" width="13" height="13"><path d="M19 3h-1V1h-2v2H8V1H6v2H5c-1.11 0-2 .9-2 2v14c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H5V8h14v11z"/></svg>
+                Today
+              </button>
+              <button class="cal-btn" onclick="document.getElementById('sched-date').showPicker ? document.getElementById('sched-date').showPicker() : document.getElementById('sched-date').click()">📅</button>
+              <input type="date" id="sched-date" class="ghost-input" onchange="onSchedDateChange()">
+            </div>
+          </div>
+
+          <button class="btn-primary" onclick="addTask()">ADD TASK</button>
+        </div>
+
+        <!-- Task List -->
+        <div class="tasks-section">
+          <div class="tasks-header">
+            <h3 class="accent tasks-title">YOUR TASKS</h3>
+            <div class="tasks-date-info">
+              <span id="tasks-date-lbl"></span>
+              <button class="cal-btn-sm" onclick="document.getElementById('tasks-date-inp').showPicker ? document.getElementById('tasks-date-inp').showPicker() : document.getElementById('tasks-date-inp').click()" title="Change date">
+                <svg viewBox="0 0 24 24" fill="currentColor" width="14" height="14"><path d="M19 3h-1V1h-2v2H8V1H6v2H5c-1.11 0-2 .9-2 2v14c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H5V8h14v11z"/></svg>
+              </button>
+              <input type="date" id="tasks-date-inp" class="ghost-input" onchange="onTasksDateChange()">
+            </div>
+          </div>
+          <div id="tasks-list" class="tasks-list">
+            <p class="empty-msg">No tasks for this day</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ======== PROGRESS PAGE ======== -->
+    <div id="page-progress" class="app-page">
+      <div class="page-content">
+        <div class="progress-top">
+          <div>
+            <p class="accent prog-eyebrow">EXPLORE</p>
+            <h2 class="page-title">YOUR PROGRESS</h2>
+          </div>
+          <div class="sel-date-btn" onclick="document.getElementById('prog-date').showPicker ? document.getElementById('prog-date').showPicker() : document.getElementById('prog-date').click()">
+            SELECT DATE
+            <svg viewBox="0 0 24 24" fill="currentColor" width="13" height="13"><path d="M19 3h-1V1h-2v2H8V1H6v2H5c-1.11 0-2 .9-2 2v14c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H5V8h14v11z"/></svg>
+            <input type="date" id="prog-date" class="ghost-input" onchange="onProgDateChange()">
+          </div>
+        </div>
+
+        <!-- Quote Card -->
+        <div class="quote-card">
+          <div class="quote-marks">"</div>
+          <div class="quote-body">
+            <p id="quote-text" class="quote-txt">The secret of getting ahead is getting started.</p>
+            <p id="quote-author" class="quote-auth accent">— Mark Twain</p>
+          </div>
+          <div class="quote-arrow">↗</div>
+        </div>
+
+        <!-- Stat Cards -->
+        <div class="prog-cards">
+          <!-- Finished -->
+          <div class="prog-card">
+            <div class="prog-card-left-bar finished-bar"></div>
+            <div class="prog-icon finished-icon">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+            </div>
+            <div class="prog-info">
+              <p class="prog-label accent">FINISHED TASKS</p>
+              <p class="prog-sub">Tasks you've completed</p>
+              <p class="prog-count"><span id="finished-count">0</span><small>Tasks</small></p>
+            </div>
+            <div class="ring-wrap">
+              <svg viewBox="0 0 80 80" class="ring-svg">
+                <circle cx="40" cy="40" r="32" fill="none" stroke="#1a2e1a" stroke-width="7"/>
+                <circle id="finished-ring" cx="40" cy="40" r="32" fill="none" stroke="#00c853" stroke-width="7"
+                  stroke-dasharray="201.06" stroke-dashoffset="201.06" stroke-linecap="round"
+                  transform="rotate(-90 40 40)"/>
+              </svg>
+              <span id="finished-pct" class="ring-pct" style="color:#00c853">0%</span>
+            </div>
+          </div>
+
+          <!-- Remaining -->
+          <div class="prog-card">
+            <div class="prog-card-left-bar remaining-bar"></div>
+            <div class="prog-icon remaining-icon">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67V7z"/></svg>
+            </div>
+            <div class="prog-info">
+              <p class="prog-label" style="color:#ffa726">REMAINING TASKS</p>
+              <p class="prog-sub">Tasks you've yet to complete</p>
+              <p class="prog-count"><span id="remaining-count">0</span><small>Tasks</small></p>
+            </div>
+            <div class="ring-wrap">
+              <svg viewBox="0 0 80 80" class="ring-svg">
+                <circle cx="40" cy="40" r="32" fill="none" stroke="#1a2e1a" stroke-width="7"/>
+                <circle id="remaining-ring" cx="40" cy="40" r="32" fill="none" stroke="#ffa726" stroke-width="7"
+                  stroke-dasharray="201.06" stroke-dashoffset="201.06" stroke-linecap="round"
+                  transform="rotate(-90 40 40)"/>
+              </svg>
+              <span id="remaining-pct" class="ring-pct" style="color:#ffa726">0%</span>
+            </div>
+          </div>
+
+          <!-- Backlog -->
+          <div class="prog-card">
+            <div class="prog-card-left-bar backlog-bar"></div>
+            <div class="prog-icon backlog-icon">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-7 14H7v-2h5v2zm5-4H7v-2h10v2zm0-4H7V7h10v2z"/></svg>
+            </div>
+            <div class="prog-info">
+              <p class="prog-label" style="color:#ff5252">BACKLOG TASKS</p>
+              <p class="prog-sub">Tasks not completed in time</p>
+              <p class="prog-count"><span id="backlog-count">0</span><small>Tasks</small></p>
+            </div>
+            <div class="ring-wrap">
+              <svg viewBox="0 0 80 80" class="ring-svg">
+                <circle cx="40" cy="40" r="32" fill="none" stroke="#1a2e1a" stroke-width="7"/>
+                <circle id="backlog-ring" cx="40" cy="40" r="32" fill="none" stroke="#ff5252" stroke-width="7"
+                  stroke-dasharray="201.06" stroke-dashoffset="201.06" stroke-linecap="round"
+                  transform="rotate(-90 40 40)"/>
+              </svg>
+              <span id="backlog-pct" class="ring-pct" style="color:#ff5252">0%</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ======== PROFILE PAGE ======== -->
+    <div id="page-profile" class="app-page">
+      <div class="page-content">
+        <div class="welcome-section">
+          <div class="welcome-bar"></div>
+          <div>
+            <h2 class="page-title">MY PROFILE</h2>
+            <p class="profile-sub">Manage your personal information</p>
+          </div>
+        </div>
+
+        <!-- Avatar -->
+        <div class="avatar-sec">
+          <div class="avatar-wrap">
+            <div class="avatar-circle">
+              <svg id="avatar-svg" viewBox="0 0 24 24" fill="currentColor"><path d="M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8v2.4h19.2v-2.4c0-3.2-6.4-4.8-9.6-4.8z"/></svg>
+              <img id="avatar-img" class="hidden" alt="Profile">
+            </div>
+            <button class="avatar-cam" onclick="document.getElementById('avatar-file').click()" title="Change photo">
+              <svg viewBox="0 0 24 24" fill="currentColor" width="13" height="13"><path d="M12 15.2A3.2 3.2 0 0 1 8.8 12 3.2 3.2 0 0 1 12 8.8 3.2 3.2 0 0 1 15.2 12 3.2 3.2 0 0 1 12 15.2M9 2L7.17 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2h-3.17L15 2H9z"/></svg>
+            </button>
+            <input type="file" id="avatar-file" accept="image/*" class="ghost-input" onchange="previewAvatar(event)">
+          </div>
+        </div>
+
+        <!-- Profile Form -->
+        <div class="profile-form">
+          <div class="form-group">
+            <label>FULL NAME</label>
+            <div class="input-wrapper">
+              <svg class="input-svg" viewBox="0 0 24 24" fill="currentColor"><path d="M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8v2.4h19.2v-2.4c0-3.2-6.4-4.8-9.6-4.8z"/></svg>
+              <input type="text" id="prof-name" placeholder="Enter your full name">
+            </div>
+          </div>
+          <div class="form-group">
+            <label>MOBILE NUMBER</label>
+            <div class="input-wrapper">
+              <svg class="input-svg" viewBox="0 0 24 24" fill="currentColor"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
+              <input type="tel" id="prof-phone" placeholder="Enter your mobile number">
+            </div>
+          </div>
+          <div class="form-group">
+            <label>EMAIL ADDRESS</label>
+            <div class="input-wrapper">
+              <svg class="input-svg" viewBox="0 0 24 24" fill="currentColor"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+              <input type="email" id="prof-email" placeholder="yourmail@gmail.com" readonly>
+              <svg viewBox="0 0 24 24" fill="currentColor" width="16" height="16" style="fill:#4a6a4a;flex-shrink:0"><path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2z"/></svg>
+            </div>
+          </div>
+          <div class="form-group">
+            <label>NEW PASSWORD <span style="color:#4a6a4a;font-weight:400">(optional)</span></label>
+            <div class="input-wrapper">
+              <svg class="input-svg" viewBox="0 0 24 24" fill="currentColor"><path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zM12 17c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2z"/></svg>
+              <input type="password" id="prof-password" placeholder="Enter new password">
+              <button class="eye-btn" onclick="togglePass('prof-password',this)" type="button">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z"/></svg>
+              </button>
+            </div>
+          </div>
+          <div class="form-group">
+            <label>CATEGORY</label>
+            <div class="input-wrapper sel-wrap">
+              <svg class="input-svg" viewBox="0 0 24 24" fill="currentColor"><path d="M3 3h8v8H3V3zm0 10h8v8H3v-8zM13 3h8v8h-8V3zm0 10h8v8h-8v-8z"/></svg>
+              <select id="prof-category">
+                <option value="">Select your category</option>
+                <option value="student">Student</option>
+                <option value="professional">Professional</option>
+                <option value="researcher">Researcher</option>
+                <option value="teacher">Teacher</option>
+                <option value="other">Other</option>
+              </select>
+              <span class="sel-arrow">▼</span>
+            </div>
+          </div>
+          <div class="form-group">
+            <label>GENDER</label>
+            <div class="input-wrapper sel-wrap">
+              <svg class="input-svg" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8z"/></svg>
+              <select id="prof-gender">
+                <option value="">Select your gender</option>
+                <option value="male">Male</option>
+                <option value="female">Female</option>
+                <option value="non_binary">Non-binary</option>
+                <option value="prefer_not">Prefer not to say</option>
+              </select>
+              <span class="sel-arrow">▼</span>
+            </div>
+          </div>
+
+          <button class="btn-primary" onclick="saveProfile()" style="margin-top:8px;margin-bottom:24px">SAVE CHANGES</button>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Bottom Navigation -->
+    <nav class="bottom-nav">
+      <button class="nav-btn" data-page="schedule" onclick="showPage('schedule')">
+        <svg viewBox="0 0 24 24" fill="currentColor" width="22" height="22"><path d="M19 3h-1V1h-2v2H8V1H6v2H5c-1.11 0-2 .9-2 2v14c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H5V8h14v11zM7 10h5v5H7z"/></svg>
+        <span>SCHEDULE</span>
+        <div class="nav-dot"></div>
+      </button>
+      <button class="nav-btn active" data-page="timer" onclick="showPage('timer')">
+        <svg viewBox="0 0 24 24" fill="currentColor" width="22" height="22"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67V7z"/></svg>
+        <span>TIMER</span>
+        <div class="nav-dot"></div>
+      </button>
+      <button class="nav-btn" data-page="progress" onclick="showPage('progress')">
+        <svg viewBox="0 0 24 24" fill="currentColor" width="22" height="22"><path d="M5 9.2h3V19H5V9.2zM10.6 5h2.8v14h-2.8V5zm5.6 8H19v6h-2.8v-6z"/></svg>
+        <span>PROGRESS</span>
+        <div class="nav-dot"></div>
+      </button>
+    </nav>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="toast"></div>
+
+  <!-- Loading -->
+  <div id="loading" class="loading hidden">
+    <div class="spinner"></div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="app.js"></script>
+</body>
+</html>
