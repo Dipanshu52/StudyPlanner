@@ -1,8 +1,8 @@
 /* ============================================================
    SUPABASE INIT
    ============================================================ */
-const SUPABASE_URL = 'https://fvjggbojwwxjxkqbxdra.supabase.co';       // ← Replace with your Supabase project URL
-const SUPABASE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImZ2amdnYm9qd3d4anhrcWJ4ZHJhIiwicm9sZSI6ImFub24iLCJpYXQiOjE3Nzg2NzczMTQsImV4cCI6MjA5NDI1MzMxNH0.TaXP3c-HECLXcR7tvfgyNHS4fengR1ZvIl0LvWQ1-24';                          // ← Replace with your Supabase anon key
+const SUPABASE_URL = 'https://tcvcvznyuhqumlgnwfta.supabase.co';       // ← Replace with your Supabase project URL
+const SUPABASE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InRjdmN2em55dWhxdW1sZ253ZnRhIiwicm9sZSI6ImFub24iLCJpYXQiOjE3Nzg3MTE5MjksImV4cCI6MjA5NDI4NzkyOX0.stzwhNiuucWQ0LMYKjK4U2pxvR6aLOohtcwIabvJTy8';                          // ← Replace with your Supabase anon key
 const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
 /* ============================================================
